@@ -454,9 +454,6 @@ func (t *BTree) Scan(start, end []byte) ([][]byte, [][]byte, error) {
 	if bytes.Compare(start, end) > 0 {
 		return nil, nil, ErrInvalidRange
 	}
-	if bytes.Equal(start, end) {
-		return nil, nil, nil
-	}
 	if t.root == 0 {
 		return nil, nil, nil
 	}
